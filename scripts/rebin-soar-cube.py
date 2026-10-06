@@ -29,10 +29,9 @@ prefix = "soar-30dor-ha"
 # Load full-resolution cube
 cube_hdu = fits.open(cube_dir / f"{prefix}-cube-lsrk-csub.fits")[0]
 
-# List of resampling factors and minimum good pixels per level
-nlist = [2, 4, 8, 16, 32]
-mingoods = [2, 2, 2, 2, 2]
-nmax = max(nlist)
+# Maximum resampling factor and minimum good pixels per level
+nmax = 32
+mingood = 2
 
 nk, nj, ni = cube_hdu.data.shape
 print("Original shape:", cube_hdu.data.shape)
@@ -51,9 +50,9 @@ w = np.where(m, 1.0, 0.0)
 def downsample_header(header: fits.Header) -> fits.Header:
     """Adjust WCS keywords for rebinning of image by factor of 2"""
     new_header = header.copy()
-    # FITS pixels are 1-based
-    new_header["CRPIX1"] /= 2.0
-    new_header["CRPIX2"] /= 2.0
+    # FITS pixels are 1-based, so lower-left corner of lower-left pixel is 0.5, 0.5
+    new_header["CRPIX1"] = 0.5 + (new_header["CRPIX1"] - 0.5) / 2.0
+    new_header["CRPIX2"] = 0.5 + (new_header["CRPIX2"] - 0.5) / 2.0
     new_header["CDELT1"] *= 2.0
     new_header["CDELT2"] *= 2.0
     return new_header
@@ -62,9 +61,8 @@ def downsample_header(header: fits.Header) -> fits.Header:
 # rebin_utils.downsample() accepts a list of images, so we can do the entrire cube at once
 imlist = [_ for _ in cube]
 header = cube_hdu.header
-for n, mingood in zip(nlist, mingoods):
-    imlist, m, w = rebin_utils.downsample(imlist, m, weights=w, mingood=mingood)
-    header = downsample_header(header)
+n = 1
+while True:
     outfile = cube_dir / f"{prefix}-cube-lsrk-csub-bin{n:03d}.fits"
     print("Saving", outfile)
     fits.HDUList(
@@ -74,3 +72,9 @@ for n, mingood in zip(nlist, mingoods):
             fits.ImageHDU(data=np.stack([w] * nk), header=header, name="WHT"),
         ]
     ).writeto(outfile, overwrite=True)
+    if n < nmax:
+        imlist, m, w = rebin_utils.downsample(imlist, m, weights=w, mingood=mingood)
+        header = downsample_header(header)
+        n *= 2
+    else:
+        break
