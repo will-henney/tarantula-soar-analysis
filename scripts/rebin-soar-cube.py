@@ -51,6 +51,7 @@ w = np.where(m, 1.0, 0.0)
 def downsample_header(header: fits.Header) -> fits.Header:
     """Adjust WCS keywords for rebinning of image by factor of 2"""
     new_header = header.copy()
+    # FITS pixels are 1-based
     new_header["CRPIX1"] /= 2.0
     new_header["CRPIX2"] /= 2.0
     new_header["CDELT1"] *= 2.0

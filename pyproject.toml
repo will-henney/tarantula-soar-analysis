@@ -36,4 +36,4 @@ dev = [
 scousepy = { path = "../scousepy", editable = true }
 wcsfile = { git = "https://github.com/will-henney/wcsfile.git" }
 tetrabloks = { git = "https://github.com/will-henney/tetrabloks.git" }
-
+pyspeckit = { git = "https://github.com/pyspeckit/pyspeckit", rev = "92c69bfdad2980a915a53007b03d8910e10b6bba" }

@@ -7,11 +7,24 @@
 """
 
 from scousepy import scouse
+from scousepy.configmaker import ConfigMaker
+
+
 from pathlib import Path
 import warnings
 import pyspeckit
 
-from 
+#
+# Use my custom Moffat profile for the SOAR srf
+#
+from tarantula_soar.soar_profiles import soar_moffat_bfix_fitter
+
+pyspeckit.fitters.default_Registry.add_fitter(
+    "soar",
+    # Put limits on the velocity and widths of components
+    soar_moffat_bfix_fitter(shift_limits=(50.0, 500.0), width_limits=(3.0, 25.0)),
+    3,
+)
 
 # Folder that contains this script
 script_dir = Path(__file__).resolve().parent
@@ -27,9 +40,23 @@ filename = "soar-30dor-ha-cube-lsrk-csub-bin016"
 datadir = f"{cube_dir}/"
 outputdir = f"{script_dir}/"
 
-config_file = scouse.run_setup(filename, datadir, outputdir=outputdir)
+config_file = scouse.run_setup(
+    filename,
+    datadir,
+    outputdir=outputdir,
+)
+
+ConfigMaker(
+    config_file,
+    dict={
+        "fittype": "soar",
+        "njobs": 1,
+        "hdu": 1,
+        "verbose": True,
+    },
+)
+
 s = scouse.stage_1(config=config_file, interactive=True)
-s = scouse.stage_2(config=config_file)
 
 with warnings.catch_warnings():
     warnings.filterwarnings(
@@ -39,11 +66,12 @@ with warnings.catch_warnings():
     )
     warnings.filterwarnings(
         "ignore",
-        message="invalid value encountered in divide",
+        message="invalid value encountered in .*divide",
         category=RuntimeWarning,
     )
 
+    s = scouse.stage_2(config=config_file)
     s = scouse.stage_3(config=config_file)
 
-# # s = scouse.stage_4(config=config_file, bitesize=True)
+    s = scouse.stage_4(config=config_file, bitesize=True)
 # s = scouse.stage_4(config=config_file, bitesize=False)

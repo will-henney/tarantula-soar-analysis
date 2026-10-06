@@ -90,10 +90,10 @@ spp = pyspeckit.Spectrum(
     unit=spectrum.unit.to_string(),
 )
 spp.plotter()
-spp.Registry.add_fitter("soar-moffat-bfix", soar_moffat_bfix_fitter(), 3)
+spp.Registry.add_fitter("soar", soar_moffat_bfix_fitter(), 3)
 
 spp.specfit(
-    fittype="soar-moffat-bfix",
+    fittype="soar",
     guesses=[spectrum.max().value, 275.0, 20.0, 1.0],
 )
 spp.specfit.plot_fit()

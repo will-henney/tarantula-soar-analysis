@@ -89,19 +89,59 @@ def soar_moffat_fitter():
     return myclass
 
 
-def soar_moffat_bfix_fitter():
+class SoarMoffatSpectralModel(pyspeckit.models.model.SpectralModel):
+    def parse_3par_guesses(self, guesses):
+        guesses = super().parse_3par_guesses(guesses)
+
+        beta = BETA_FROZEN
+
+        # Make sure that the FWHM-to-sigma relation is correct
+        gaussian_hwhm = np.sqrt(2.0 * np.log(2.0))
+        moffat_hwhm = np.sqrt(2.0 * beta * (2.0 ** (1.0 / beta) - 1.0))
+
+        width_correction = gaussian_hwhm / moffat_hwhm
+
+        # amplitude, shift, width, amplitude, shift, width, ...
+        guesses[2::3] = [width * width_correction for width in guesses[2::3]]
+
+        guesses = list(guesses)
+
+        # And make sure we do not stray outside of param bounds
+        for i, guess in enumerate(guesses):
+            par = self.default_parinfo[i % self.npars]
+
+            if par.limited[0]:
+                guesses[i] = max(guess, par.limits[0])
+
+            if par.limited[1]:
+                guesses[i] = min(guesses[i], par.limits[1])
+
+        return guesses
+
+
+def soar_moffat_bfix_fitter(
+    shift_limits=(0, 0),
+    width_limits=(0, 0),
+):
     """
     Generator for SOAR SRF fitter class with Moffat profile at fixed beta parameter
+
+    Optionally specify limits on shift and width of components
     """
-    myclass = pyspeckit.models.model.SpectralModel(
+
+    myclass = SoarMoffatSpectralModel(
         moffat_wings_frozen,
         3,
         parnames=["amplitude", "shift", "width"],
-        parlimited=[(True, False), (False, False), (True, False)],
-        parlimits=[(0, 0), (0, 0), (0, 0)],
+        parlimited=[
+            (True, False),
+            (shift_limits[0] != 0, shift_limits[1] != 0),
+            (True, width_limits != 0),
+        ],
+        parlimits=[(0, 0), shift_limits, width_limits],
         shortvarnames=("A", r"\Delta x", r"\sigma"),
         centroid_par="shift",
         fitunit="km/s",
     )
-    myclass.__name__ = "soar-moffat-bfix"
+    myclass.__name__ = "soar"
     return myclass
