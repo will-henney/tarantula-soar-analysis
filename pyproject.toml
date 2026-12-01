@@ -15,7 +15,12 @@ dependencies = [
     "scousepy",
     "spectral-cube>=0.6.7",
     "tetrabloks",
-    "wcsfile",
+    "acorns",
+    "jupyterlab>=4.6.4",
+    "ipykernel>=7.3.0",
+    "seaborn>=0.13.2",
+    "pandas>=2.3.3",
+    "polars>=2.0.0",
 ]
 
 [build-system]
@@ -34,6 +39,9 @@ dev = [
 
 [tool.uv.sources]
 scousepy = { path = "../scousepy", editable = true }
-wcsfile = { git = "https://github.com/will-henney/wcsfile.git" }
 tetrabloks = { git = "https://github.com/will-henney/tetrabloks.git" }
-pyspeckit = { git = "https://github.com/pyspeckit/pyspeckit", rev = "92c69bfdad2980a915a53007b03d8910e10b6bba" }
+pyspeckit = { git = "https://github.com/pyspeckit/pyspeckit.git", rev = "92c69bfdad2980a915a53007b03d8910e10b6bba" }
+acorns = {git = "https://github.com/jdhenshaw/acorns.git"}
+
+[tool.uv.extra-build-dependencies]
+acorns = ["extension-helpers"]

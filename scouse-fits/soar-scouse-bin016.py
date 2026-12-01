@@ -74,4 +74,9 @@ with warnings.catch_warnings():
     s = scouse.stage_3(config=config_file)
 
     s = scouse.stage_4(config=config_file, bitesize=True)
-# s = scouse.stage_4(config=config_file, bitesize=False)
+    # s = scouse.stage_4(config=config_file, bitesize=False)
+
+# output the ascii table
+from scousepy.io import output_ascii_indiv
+
+output_ascii_indiv(s, outputdir)
