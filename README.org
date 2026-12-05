@@ -81,3 +81,44 @@ drwxr-xr-x@  3 will  staff    96B May 20 09:42 soar-30dor-pv-ns-2025-05-20.bck.d
 ** RGB image of velocity channels
 
 [[file:soar-rgb-275-250-225.jpg]]
+
+** Gaussian fits
+
+*** Binned data
+
+*** Full-resolution data
+- Still TODO
+
+** Clustering
+
+*** 11-tree solution
+- [2026-12-04 Fri] This is what I get from rather loose linking criteria
+
+- [[file:notebooks/soar-acorns-bin016-tree-moments.pdf]]
+
+- 
+
+
+**** Further comments on 11-tree solution [2026-12-04 Fri 21:08]
+
+***** Blue side
+00 looks like the high-velocity tip of a more moderate velocity structure in 02.  Other parts of 02 are similar to 03 and the "blue spur" part of 10. 03 is a similar structure to 00/02 - both seem to be breaking out to the blue. There are lots of unassigned components that look like they should be in these groups. Some are also maybe breaking out from 01
+
+***** Red side
+
+
+
+**** Early comments on 11-tree solution
+Initial thoughts on the 11-tree solution 2025-12-02:
+
+Extreme Blue: Tree 00 and 05 are both similar velocities (130) but are spatially distinct and 05 has a marked linear velocity gradient
+
+Blue: Tree 02 and 03 are similar velocities (180) and may be related structures. But 02 (xmas tree region) is considerably fainter than 03 (N globule region)
+
+Mid-blue: Tree 01 and 10 are similar velocities (220, 230) and adjoining areas, so should probably be counted as the same. Except also 10 possibly should be split in 2 or 3 parts, with only the central round shell joining with 01. There is a faint, bluer spur towards NE and another brighter structure around N globules, both of which may be unrelated (but it is unclear)
+
+Mid-red: Tree 08 is the dominant structure (60% of total flux, V = 280), but it could be argued that it should be split in two: the N section is bluer (250). We could try cutting at a brightness level of about 100 in the dendrogram. Tree 04 (270) includes a faint extended region that is clearly a distinct component (this also has high sigma), but the brighter SE part should maybe join with 08. Tree 06 (270) is a spatially coherent structure (E globule region with pointing finger) that probably deserves to remain distinct, but it does fill a hole in 08. Tree 09 (280) is just scattered points that should join 08
+
+Extreme Red: Tree 07 (390) is clearly a coherent structure, although it separates into two patches with slightly different velocities
+
+*** Division into five velocity 
