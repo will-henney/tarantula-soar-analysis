@@ -8,7 +8,7 @@ Do the astrometric alignment and continuum subtraction
 #+begin_src sh
   uv run scripts/fix-soar-cube.py
 #+end_src
-
+j
 #+RESULTS:
 
 Do the spatial rebinning
