@@ -136,7 +136,7 @@ def soar_moffat_bfix_fitter(
         parlimited=[
             (True, False),
             (shift_limits[0] != 0, shift_limits[1] != 0),
-            (True, width_limits != 0),
+            (True, width_limits[1] != 0),
         ],
         parlimits=[(0, 0), shift_limits, width_limits],
         shortvarnames=("A", r"\Delta x", r"\sigma"),
